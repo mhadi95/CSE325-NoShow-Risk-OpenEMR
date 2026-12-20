@@ -45,10 +45,10 @@ def fake_server(handler_body):
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
-def test_tc09_http_adapter_returns_standard_result(service):
+def test_tc09_http_adapter_returns_standard_result(service, local_model_module):
     res = HttpPredictor(service, TOKEN).predict(V)
     assert isinstance(res, RiskResult)
-    assert res.confidence is not None and res.model_version == "gb-1.0.0" and res.latency_ms > 0
+    assert res.confidence is not None and res.model_version == local_model_module.version and res.latency_ms > 0
 
 
 def test_tc10_swap_provider_by_configuration(service, local_model_module):

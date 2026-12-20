@@ -15,7 +15,7 @@ def test_tc15_complete_operation(clinic):
     state = clinic.listener.last
     assert state["state"] == "SCORED" and state["record"]["source"] == "AI"
     html = risk_panel(state)
-    assert '<span class="label">AI</span>' in html and "gb-1.0.0" in html
+    assert '<span class="label">AI</span>' in html and clinic.primary.version in html
     feats = json.loads(clinic.db.query("SELECT features_json FROM prediction_feature_snapshot")[0][0])
     assert feats["lead_days"] == 20 and feats["prior_appts"] == 5 and feats["prior_noshows"] == 2
     assert eid
@@ -24,7 +24,7 @@ def test_tc15_complete_operation(clinic):
 def test_tc16_prediction_stored_with_metadata(clinic):
     eid = clinic.book()
     row = clinic.db.query("SELECT * FROM noshow_prediction")[0]
-    assert row["pc_eid"] == eid and row["model_version"] == "gb-1.0.0"
+    assert row["pc_eid"] == eid and row["model_version"] == clinic.primary.version
     assert row["confidence"] is not None and row["created_at"] and row["latency_ms"] > 0
     assert clinic.db.query("SELECT COUNT(*) n FROM prediction_feature_snapshot")[0]["n"] == 1
 

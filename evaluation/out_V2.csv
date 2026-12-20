@@ -1,0 +1,91 @@
+test_case,kind,description,version,run,cohort_size,observed_rate,predicted_mean,abs_error,limit,result,median_ms,slowest_ms,fallback_calls,model_version
+NT-01,common,Same-day booking,V2,1,16438,0.0411,0.0646,0.0235,0.05,Pass,333.18,4222.67,0,gb-1.1.0
+NT-02,common,Booked 1 to 7 days ahead,V2,1,12622,0.2308,0.2491,0.0183,0.05,Pass,332.29,401.37,0,gb-1.1.0
+NT-03,common,Booked 8 to 30 days ahead,V2,1,12880,0.297,0.3453,0.0484,0.05,Pass,364.47,509.6,0,gb-1.1.0
+NT-04,common,Booked 31 to 60 days ahead,V2,1,4121,0.3249,0.3869,0.062,0.05,Fail,338.49,388.72,0,gb-1.1.0
+NT-05,common,Age 18 to 39,V2,1,13417,0.2254,0.2552,0.0298,0.05,Pass,324.16,425.18,0,gb-1.1.0
+NT-06,common,Age 40 to 59,V2,1,12953,0.176,0.1569,0.0191,0.05,Pass,333.61,461.14,0,gb-1.1.0
+NT-07,common,Age under 18,V2,1,11422,0.205,0.2141,0.0091,0.05,Pass,331.13,387.37,0,gb-1.1.0
+NT-08,common,Female patients,V2,1,30689,0.1911,0.2415,0.0504,0.05,Fail,323.75,365.55,0,gb-1.1.0
+NT-09,common,Male patients,V2,1,16300,0.1927,0.2207,0.028,0.05,Pass,325.3,357.3,0,gb-1.1.0
+NT-10,common,No known history,V2,1,27225,0.2094,0.2561,0.0467,0.05,Pass,407.02,605.03,0,gb-1.1.0
+NT-11,common,"Earlier visits, none missed",V2,1,13040,0.141,0.1961,0.0551,0.05,Fail,333.85,484.76,0,gb-1.1.0
+NT-12,common,Visit on a Monday,V2,1,9205,0.1913,0.2251,0.0338,0.05,Pass,328.81,367.25,0,gb-1.1.0
+NT-13,common,Visit on a Friday,V2,1,7918,0.2152,0.2226,0.0074,0.05,Pass,325.24,376.35,0,gb-1.1.0
+NT-14,common,Booked in the morning (7 to 11 h),V2,1,28558,0.1805,0.2056,0.0252,0.05,Pass,324.44,382.8,0,gb-1.1.0
+NT-15,common,Booked in the afternoon (12 to 17 h),V2,1,16944,0.2115,0.2552,0.0437,0.05,Pass,328.62,404.17,0,gb-1.1.0
+NT-16,rare,Booked more than 60 days ahead,V2,1,928,0.2737,0.2487,0.0251,0.05,Pass,327.24,394.71,0,gb-1.1.0
+NT-17,rare,Age 85 and over,V2,1,644,0.191,0.1712,0.0198,0.05,Pass,323.41,387.18,0,gb-1.1.0
+NT-18,rare,Three or more earlier no-shows,V2,1,747,0.3548,0.2033,0.1515,0.05,Fail,326.78,358.69,0,gb-1.1.0
+NT-19,rare,Missed every earlier visit (2 or more),V2,1,449,0.3586,0.2263,0.1323,0.05,Fail,324.87,409.76,0,gb-1.1.0
+NT-20,rare,Booked early or late (before 7 h or after 18 h),V2,1,880,0.1716,0.2211,0.0495,0.05,Pass,335.14,386.89,0,gb-1.1.0
+NT-21,rare,Infants (age 0),V2,1,1439,0.155,0.2483,0.0934,0.05,Fail,333.68,477.08,0,gb-1.1.0
+NT-22,rare,Ten or more earlier visits,V2,1,1094,0.1298,0.1014,0.0284,0.05,Pass,333.41,402.59,0,gb-1.1.0
+NT-23,rare,"Age 60 and over, booked 31 or more days ahead",V2,1,1047,0.2225,0.2013,0.0213,0.05,Pass,326.19,419.0,0,gb-1.1.0
+NT-24,rare,"Under 18, booked 31 or more days ahead",V2,1,1236,0.3519,0.4742,0.1222,0.05,Fail,321.29,364.82,0,gb-1.1.0
+NT-25,rare,"Exactly one earlier visit, missed",V2,1,1805,0.2227,0.2706,0.0478,0.05,Pass,325.0,379.35,0,gb-1.1.0
+NT-26,difficult,Same-day booking after an earlier no-show (history says risky),V2,1,2741,0.0996,0.0678,0.0318,0.05,Pass,111.79,1886.5,0,gb-1.1.0
+NT-27,difficult,Long lead (15+ days) but 3+ earlier visits all kept,V2,1,77,0.3117,0.3507,0.039,0.1035,Pass,66.71,104.92,0,gb-1.1.0
+NT-28,difficult,"Age 60+, booked 8 to 30 days ahead, no known history",V2,1,1588,0.2135,0.2025,0.011,0.05,Pass,55.36,105.14,0,gb-1.1.0
+NT-29,difficult,History longer than any seen in training (19+ visits),V2,1,574,0.047,0.0691,0.022,0.05,Pass,59.17,95.48,0,gb-1.1.0
+NT-30,difficult,"Child, same-day, two or more earlier no-shows",V2,1,342,0.4035,0.169,0.2345,0.052,Fail,55.43,95.89,0,gb-1.1.0
+NT-01,common,Same-day booking,V2,2,16438,0.0411,0.0646,0.0235,0.05,Pass,35.17,78.59,0,gb-1.1.0
+NT-02,common,Booked 1 to 7 days ahead,V2,2,12622,0.2308,0.2491,0.0183,0.05,Pass,24.07,40.43,0,gb-1.1.0
+NT-03,common,Booked 8 to 30 days ahead,V2,2,12880,0.297,0.3453,0.0484,0.05,Pass,32.85,60.68,0,gb-1.1.0
+NT-04,common,Booked 31 to 60 days ahead,V2,2,4121,0.3249,0.3869,0.062,0.05,Fail,31.61,51.58,0,gb-1.1.0
+NT-05,common,Age 18 to 39,V2,2,13417,0.2254,0.2552,0.0298,0.05,Pass,24.72,50.02,0,gb-1.1.0
+NT-06,common,Age 40 to 59,V2,2,12953,0.176,0.1569,0.0191,0.05,Pass,23.34,49.03,0,gb-1.1.0
+NT-07,common,Age under 18,V2,2,11422,0.205,0.2141,0.0091,0.05,Pass,23.16,41.8,0,gb-1.1.0
+NT-08,common,Female patients,V2,2,30689,0.1911,0.2415,0.0504,0.05,Fail,23.57,40.1,0,gb-1.1.0
+NT-09,common,Male patients,V2,2,16300,0.1927,0.2207,0.028,0.05,Pass,22.5,56.48,0,gb-1.1.0
+NT-10,common,No known history,V2,2,27225,0.2094,0.2561,0.0467,0.05,Pass,24.06,37.07,0,gb-1.1.0
+NT-11,common,"Earlier visits, none missed",V2,2,13040,0.141,0.1961,0.0551,0.05,Fail,26.76,59.41,0,gb-1.1.0
+NT-12,common,Visit on a Monday,V2,2,9205,0.1913,0.2251,0.0338,0.05,Pass,24.61,71.1,0,gb-1.1.0
+NT-13,common,Visit on a Friday,V2,2,7918,0.2152,0.2226,0.0074,0.05,Pass,21.06,38.16,0,gb-1.1.0
+NT-14,common,Booked in the morning (7 to 11 h),V2,2,28558,0.1805,0.2056,0.0252,0.05,Pass,23.76,38.63,0,gb-1.1.0
+NT-15,common,Booked in the afternoon (12 to 17 h),V2,2,16944,0.2115,0.2552,0.0437,0.05,Pass,27.52,80.32,0,gb-1.1.0
+NT-16,rare,Booked more than 60 days ahead,V2,2,928,0.2737,0.2487,0.0251,0.05,Pass,24.43,42.82,0,gb-1.1.0
+NT-17,rare,Age 85 and over,V2,2,644,0.191,0.1712,0.0198,0.05,Pass,23.65,52.38,0,gb-1.1.0
+NT-18,rare,Three or more earlier no-shows,V2,2,747,0.3548,0.2033,0.1515,0.05,Fail,23.77,48.98,0,gb-1.1.0
+NT-19,rare,Missed every earlier visit (2 or more),V2,2,449,0.3586,0.2263,0.1323,0.05,Fail,24.61,63.07,0,gb-1.1.0
+NT-20,rare,Booked early or late (before 7 h or after 18 h),V2,2,880,0.1716,0.2211,0.0495,0.05,Pass,22.48,34.56,0,gb-1.1.0
+NT-21,rare,Infants (age 0),V2,2,1439,0.155,0.2483,0.0934,0.05,Fail,22.37,43.49,0,gb-1.1.0
+NT-22,rare,Ten or more earlier visits,V2,2,1094,0.1298,0.1014,0.0284,0.05,Pass,29.7,61.24,0,gb-1.1.0
+NT-23,rare,"Age 60 and over, booked 31 or more days ahead",V2,2,1047,0.2225,0.2013,0.0213,0.05,Pass,23.42,46.06,0,gb-1.1.0
+NT-24,rare,"Under 18, booked 31 or more days ahead",V2,2,1236,0.3519,0.4742,0.1222,0.05,Fail,21.7,38.22,0,gb-1.1.0
+NT-25,rare,"Exactly one earlier visit, missed",V2,2,1805,0.2227,0.2706,0.0478,0.05,Pass,22.18,37.37,0,gb-1.1.0
+NT-26,difficult,Same-day booking after an earlier no-show (history says risky),V2,2,2741,0.0996,0.0678,0.0318,0.05,Pass,23.08,74.67,0,gb-1.1.0
+NT-27,difficult,Long lead (15+ days) but 3+ earlier visits all kept,V2,2,77,0.3117,0.3507,0.039,0.1035,Pass,22.33,48.03,0,gb-1.1.0
+NT-28,difficult,"Age 60+, booked 8 to 30 days ahead, no known history",V2,2,1588,0.2135,0.2025,0.011,0.05,Pass,21.75,40.76,0,gb-1.1.0
+NT-29,difficult,History longer than any seen in training (19+ visits),V2,2,574,0.047,0.0691,0.022,0.05,Pass,22.3,43.99,0,gb-1.1.0
+NT-30,difficult,"Child, same-day, two or more earlier no-shows",V2,2,342,0.4035,0.169,0.2345,0.052,Fail,21.87,40.43,0,gb-1.1.0
+NT-01,common,Same-day booking,V2,3,16438,0.0411,0.0646,0.0235,0.05,Pass,48.65,153.86,0,gb-1.1.0
+NT-02,common,Booked 1 to 7 days ahead,V2,3,12622,0.2308,0.2491,0.0183,0.05,Pass,30.64,66.02,0,gb-1.1.0
+NT-03,common,Booked 8 to 30 days ahead,V2,3,12880,0.297,0.3453,0.0484,0.05,Pass,27.11,49.67,0,gb-1.1.0
+NT-04,common,Booked 31 to 60 days ahead,V2,3,4121,0.3249,0.3869,0.062,0.05,Fail,25.48,42.34,0,gb-1.1.0
+NT-05,common,Age 18 to 39,V2,3,13417,0.2254,0.2552,0.0298,0.05,Pass,27.04,44.57,0,gb-1.1.0
+NT-06,common,Age 40 to 59,V2,3,12953,0.176,0.1569,0.0191,0.05,Pass,29.95,57.29,0,gb-1.1.0
+NT-07,common,Age under 18,V2,3,11422,0.205,0.2141,0.0091,0.05,Pass,24.1,48.3,0,gb-1.1.0
+NT-08,common,Female patients,V2,3,30689,0.1911,0.2415,0.0504,0.05,Fail,21.81,44.84,0,gb-1.1.0
+NT-09,common,Male patients,V2,3,16300,0.1927,0.2207,0.028,0.05,Pass,23.47,42.09,0,gb-1.1.0
+NT-10,common,No known history,V2,3,27225,0.2094,0.2561,0.0467,0.05,Pass,24.13,38.48,0,gb-1.1.0
+NT-11,common,"Earlier visits, none missed",V2,3,13040,0.141,0.1961,0.0551,0.05,Fail,24.55,49.22,0,gb-1.1.0
+NT-12,common,Visit on a Monday,V2,3,9205,0.1913,0.2251,0.0338,0.05,Pass,26.26,43.28,0,gb-1.1.0
+NT-13,common,Visit on a Friday,V2,3,7918,0.2152,0.2226,0.0074,0.05,Pass,23.78,46.47,0,gb-1.1.0
+NT-14,common,Booked in the morning (7 to 11 h),V2,3,28558,0.1805,0.2056,0.0252,0.05,Pass,28.03,44.93,0,gb-1.1.0
+NT-15,common,Booked in the afternoon (12 to 17 h),V2,3,16944,0.2115,0.2552,0.0437,0.05,Pass,29.6,65.09,0,gb-1.1.0
+NT-16,rare,Booked more than 60 days ahead,V2,3,928,0.2737,0.2487,0.0251,0.05,Pass,29.95,55.32,0,gb-1.1.0
+NT-17,rare,Age 85 and over,V2,3,644,0.191,0.1712,0.0198,0.05,Pass,22.12,34.91,0,gb-1.1.0
+NT-18,rare,Three or more earlier no-shows,V2,3,747,0.3548,0.2033,0.1515,0.05,Fail,23.54,50.11,0,gb-1.1.0
+NT-19,rare,Missed every earlier visit (2 or more),V2,3,449,0.3586,0.2263,0.1323,0.05,Fail,23.83,39.31,0,gb-1.1.0
+NT-20,rare,Booked early or late (before 7 h or after 18 h),V2,3,880,0.1716,0.2211,0.0495,0.05,Pass,23.91,43.96,0,gb-1.1.0
+NT-21,rare,Infants (age 0),V2,3,1439,0.155,0.2483,0.0934,0.05,Fail,25.54,49.07,0,gb-1.1.0
+NT-22,rare,Ten or more earlier visits,V2,3,1094,0.1298,0.1014,0.0284,0.05,Pass,30.89,58.12,0,gb-1.1.0
+NT-23,rare,"Age 60 and over, booked 31 or more days ahead",V2,3,1047,0.2225,0.2013,0.0213,0.05,Pass,37.78,62.91,0,gb-1.1.0
+NT-24,rare,"Under 18, booked 31 or more days ahead",V2,3,1236,0.3519,0.4742,0.1222,0.05,Fail,36.52,69.85,0,gb-1.1.0
+NT-25,rare,"Exactly one earlier visit, missed",V2,3,1805,0.2227,0.2706,0.0478,0.05,Pass,35.17,111.72,0,gb-1.1.0
+NT-26,difficult,Same-day booking after an earlier no-show (history says risky),V2,3,2741,0.0996,0.0678,0.0318,0.05,Pass,35.7,68.69,0,gb-1.1.0
+NT-27,difficult,Long lead (15+ days) but 3+ earlier visits all kept,V2,3,77,0.3117,0.3507,0.039,0.1035,Pass,29.17,44.46,0,gb-1.1.0
+NT-28,difficult,"Age 60+, booked 8 to 30 days ahead, no known history",V2,3,1588,0.2135,0.2025,0.011,0.05,Pass,31.2,90.14,0,gb-1.1.0
+NT-29,difficult,History longer than any seen in training (19+ visits),V2,3,574,0.047,0.0691,0.022,0.05,Pass,29.98,45.38,0,gb-1.1.0
+NT-30,difficult,"Child, same-day, two or more earlier no-shows",V2,3,342,0.4035,0.169,0.2345,0.052,Fail,30.23,90.48,0,gb-1.1.0

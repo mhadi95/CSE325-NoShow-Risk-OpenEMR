@@ -1,0 +1,69 @@
+{
+  "V0": {
+    "run1_pass": 23,
+    "by_kind": {
+      "common": "13/15",
+      "rare": "7/10",
+      "difficult": "3/5"
+    },
+    "mae": 0.0389,
+    "rare_difficult_pass": 10,
+    "consistent_cases": 30,
+    "median_ms": 0.03,
+    "slowest_ms": 0.56,
+    "mean_ms": 0.04,
+    "fallback_calls": 0,
+    "fallback_cases": 0,
+    "calls_run1": 1200
+  },
+  "V1": {
+    "run1_pass": 25,
+    "run2_pass": 25,
+    "run3_pass": 25,
+    "by_kind": {
+      "common": "14/15",
+      "rare": "7/10",
+      "difficult": "4/5"
+    },
+    "mae": 0.043,
+    "rare_difficult_pass": 11,
+    "consistent_cases": 30,
+    "median_ms": 314.4,
+    "slowest_ms": 8587.93,
+    "mean_ms": 361.47,
+    "fallback_calls": 0,
+    "fallback_cases": 0,
+    "calls_run1": 1200
+  },
+  "V2": {
+    "run1_pass": 22,
+    "run2_pass": 22,
+    "run3_pass": 22,
+    "by_kind": {
+      "common": "12/15",
+      "rare": "6/10",
+      "difficult": "4/5"
+    },
+    "mae": 0.051,
+    "rare_difficult_pass": 10,
+    "consistent_cases": 30,
+    "median_ms": 325.7,
+    "slowest_ms": 4222.67,
+    "mean_ms": 300.89,
+    "fallback_calls": 0,
+    "fallback_cases": 0,
+    "calls_run1": 1200
+  },
+  "V2_vs_V0": {
+    "both_pass": 18,
+    "V2_pass_other_fail": 4,
+    "V2_fail_other_pass": 5,
+    "both_fail": 3
+  },
+  "V2_vs_V1": {
+    "both_pass": 21,
+    "V2_pass_other_fail": 1,
+    "V2_fail_other_pass": 4,
+    "both_fail": 4
+  }
+}

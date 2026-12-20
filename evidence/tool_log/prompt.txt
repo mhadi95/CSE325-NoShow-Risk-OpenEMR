@@ -1,0 +1,318 @@
+I am improving one AI module of our project (Python). Do not run any tools; answer only with code and a short explanation.
+
+Weakness (recorded in our Assignment 3 error analysis, Table 03-21 type E6, and defect D-03):
+For inputs outside the training range, for example a same-day booking by a child with 15 earlier visits and 10 no-shows, the bagged gradient-boosting model gives very high scores (0.81 to 0.82) although same-day bookings are missed only about 4.5% of the time. The D-03 fix only capped the confidence at 0.50; the score itself is still extrapolated. Patient history in the data starts on 29 April 2016, so appointments in later weeks have longer histories (prior_appts, prior_noshows) than any seen in training.
+
+Task: change the code so that the score for such inputs is more reliable. Keep the RiskPredictor interface (predict(vector) -> RiskResult), the nine-field FeatureVector schema, the data split, the seed and the bagging/calibration approach. The new model version must be called "gb-1.1.0" and saved to models/gb-1.1.0.joblib by a new script training/train_v2.py, so that the old model gb-1.0.0 stays usable. The out-of-range confidence cap of D-03 must keep working. Return complete files for noshow_risk/predictors/local.py and training/train_v2.py, then a short explanation of the change.
+
+--- noshow_risk/predictors/local.py ---
+"""Local provider: 20 bagged gradient-boosting models, calibrated (model gb-1.0.0).
+
+Confidence is the share of the 20 models that agree on the band. Outside the training
+range the confidence is capped at 0.50 (fix of defect D-03).
+"""
+
+from __future__ import annotations
+
+import time
+from pathlib import Path
+
+import joblib
+import numpy as np
+
+from noshow_risk.domain import RiskResult, Settings, Source, band_for
+from noshow_risk.features.schema import FEATURE_ORDER, FeatureVector
+
+MODEL_FILE = Path(__file__).resolve().parents[2] / "models" / "gb-1.0.0.joblib"
+OUT_OF_RANGE_CONFIDENCE = 0.50
+
+
+class LocalModelPredictor:
+    name = "local"
+
+    def __init__(self, path: Path = MODEL_FILE, settings: Settings | None = None) -> None:
+        bundle = joblib.load(path)
+        self.models = bundle["models"]
+        self.calibrator = bundle["calibrator"]
+        self.ranges: dict[str, tuple[float, float]] = bundle["ranges"]
+        self.version = bundle["version"]
+        self.settings = settings or Settings()
+
+    def _calibrate(self, raw: np.ndarray) -> np.ndarray:
+        return self.calibrator.predict_proba(raw.reshape(-1, 1))[:, 1]
+
+    def out_of_range(self, vector: FeatureVector) -> list[str]:
+        return [name for name, (low, high) in self.ranges.items()
+                if not low <= getattr(vector, name) <= high]
+
+    def predict_many(self, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Calibrated score of the ensemble and calibrated score of each member."""
+        raw = np.stack([m.predict_proba(x)[:, 1] for m in self.models])  # (20, n)
+        member = self._calibrate(raw.ravel()).reshape(raw.shape)
+        score = self._calibrate(raw.mean(axis=0))
+        return score, member
+
+    def predict(self, vector: FeatureVector) -> RiskResult:
+        start = time.perf_counter()
+        x = np.array([vector.as_list()])
+        score, member = self.predict_many(x)
+        score = float(score[0])
+        members = member[:, 0]
+        bands = [band_for(float(s), self.settings) for s in members]
+        majority = max(set(bands), key=bands.count)
+        confidence = bands.count(majority) / len(bands)
+        if self.out_of_range(vector):
+            confidence = min(confidence, OUT_OF_RANGE_CONFIDENCE)
+        low, high = np.percentile(members, [10, 90])
+        low, high = min(float(low), score), max(float(high), score)
+        return RiskResult(score=score, low=low, high=high, confidence=round(confidence, 2),
+                          model_version=self.version, source=Source.AI,
+                          latency_ms=(time.perf_counter() - start) * 1000,
+                          factors=_factors(vector))
+
+
+def _factors(v: FeatureVector) -> tuple[str, ...]:
+    out = []
+    if v.prior_noshows:
+        out.append(f"{v.prior_noshows} earlier no-show(s)")
+    if v.lead_days >= 15:
+        out.append(f"booked {v.lead_days} days ahead")
+    if v.prior_appts == 0:
+        out.append("no known history")
+    return tuple(out)
+
+
+assert FEATURE_ORDER  # feature order is fixed by the schema
+
+--- training/train.py ---
+"""Train the rule weights (V0) and the bagged gradient-boosting model gb-1.0.0 (V1).
+
+python -m training.train      (seed 42, pinned versions; same data split as A3 Table 03-14)
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import joblib
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+
+from noshow_risk.features.dataset import load_features, matrix, split
+from noshow_risk.features.schema import FEATURE_ORDER, FeatureVector
+from noshow_risk.predictors.rules import RULE_NAMES, rule_flags
+
+ROOT = Path(__file__).resolve().parents[1]
+SEED = 42
+N_BAGS = 20
+PARAMS = dict(learning_rate=0.05, max_leaf_nodes=31, l2_regularization=1.0, max_iter=50)
+
+
+def flags_matrix(df) -> np.ndarray:
+    rows = []
+    for rec in df[list(FEATURE_ORDER)].to_dict("records"):
+        rows.append([rule_flags(FeatureVector(**{k: (float(v) if k == "prior_noshow_rate"
+                                                     else int(v)) for k, v in rec.items()}))[n]
+                     for n in RULE_NAMES])
+    return np.array(rows, dtype=float)
+
+
+def train_rules(train) -> dict:
+    """All rule weights fitted together (fix of D-01)."""
+    lr = LogisticRegression(C=1.0, max_iter=1000)
+    lr.fit(flags_matrix(train), train["y"].to_numpy())
+    return {"version": "rules-1.0.0", "intercept": round(float(lr.intercept_[0]), 3),
+            "points": {n: round(float(w), 3) for n, w in zip(RULE_NAMES, lr.coef_[0])}}
+
+
+def training_ranges(train) -> dict:
+    ranges = {}
+    for name in ("lead_days", "age", "booking_hour", "prior_appts", "prior_noshows"):
+        col = train[name]
+        ranges[name] = (float(col.quantile(0.001)), float(col.quantile(0.999)))
+    return ranges
+
+
+def train_model(train, val, version="gb-1.0.0", feature_fn=None):
+    feature_fn = feature_fn or matrix
+    x, y = feature_fn(train), train["y"].to_numpy()
+    rng = np.random.default_rng(SEED)
+    models = []
+    for b in range(N_BAGS):
+        idx = rng.integers(0, len(x), len(x))
+        m = HistGradientBoostingClassifier(random_state=SEED + b, **PARAMS)
+        m.fit(x[idx], y[idx])
+        models.append(m)
+    raw_val = np.mean([m.predict_proba(feature_fn(val))[:, 1] for m in models], axis=0)
+    calibrator = LogisticRegression(C=1e6, max_iter=1000)  # Platt scaling on validation data
+    calibrator.fit(raw_val.reshape(-1, 1), val["y"].to_numpy())
+    return {"version": version, "models": models, "calibrator": calibrator,
+            "ranges": training_ranges(train), "params": PARAMS, "n_bags": N_BAGS, "seed": SEED}
+
+
+def main() -> None:
+    df = load_features()
+    train, val, test = split(df)
+    print(f"rows {len(df)}  train {len(train)}  val {len(val)}  test {len(test)}  "
+          f"no-show rate {df['y'].mean():.3f}")
+    weights = train_rules(train)
+    (ROOT / "config" / "rule_weights.json").write_text(json.dumps(weights, indent=2))
+    print("rule weights", weights)
+    bundle = train_model(train, val)
+    joblib.dump(bundle, ROOT / "models" / "gb-1.0.0.joblib")
+    print("saved models/gb-1.0.0.joblib; ranges", bundle["ranges"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+--- noshow_risk/features/schema.py ---
+"""FeatureVector: exactly nine fields without identifiers (AIR-01)."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass
+
+from noshow_risk.domain import FeatureError
+
+# name -> (type, minimum, maximum)
+FIELDS: dict[str, tuple[type, float, float]] = {
+    "lead_days": (int, 0, 365),
+    "same_day": (int, 0, 1),
+    "age": (int, 0, 115),
+    "female": (int, 0, 1),
+    "weekday": (int, 0, 6),
+    "booking_hour": (int, 0, 23),
+    "prior_appts": (int, 0, 400),
+    "prior_noshows": (int, 0, 400),
+    "prior_noshow_rate": (float, -1.0, 1.0),
+}
+FEATURE_ORDER = tuple(FIELDS)
+
+
+@dataclass(frozen=True)
+class FeatureVector:
+    lead_days: int
+    same_day: int
+    age: int
+    female: int
+    weekday: int
+    booking_hour: int
+    prior_appts: int
+    prior_noshows: int
+    prior_noshow_rate: float
+
+    def __post_init__(self) -> None:
+        validate_mapping(asdict(self))
+
+    @classmethod
+    def from_mapping(cls, data: dict) -> "FeatureVector":
+        validate_mapping(data)
+        return cls(**{name: data[name] for name in FEATURE_ORDER})
+
+    def as_list(self) -> list[float]:
+        return [float(getattr(self, name)) for name in FEATURE_ORDER]
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def validate_mapping(data: dict) -> None:
+    if not isinstance(data, dict):
+        raise FeatureError("features must be an object")
+    unknown = set(data) - set(FIELDS)
+    if unknown:
+        raise FeatureError(f"unknown field(s): {sorted(unknown)}")
+    missing = set(FIELDS) - set(data)
+    if missing:
+        raise FeatureError(f"missing field(s): {sorted(missing)}")
+    for name, (kind, low, high) in FIELDS.items():
+        value = data[name]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise FeatureError(f"{name} must be a number")
+        if kind is int and float(value) != int(value):
+            raise FeatureError(f"{name} must be a whole number")
+        if not math.isfinite(float(value)) or not low <= value <= high:
+            raise FeatureError(f"{name} out of range [{low}, {high}]")
+    if data["prior_noshows"] > data["prior_appts"]:
+        raise FeatureError("prior_noshows cannot exceed prior_appts")
+    if (data["lead_days"] == 0) != (data["same_day"] == 1):
+        raise FeatureError("same_day must match lead_days")
+
+--- noshow_risk/features/dataset.py (helpers used by train.py) ---
+"""Turn the public dataset into the nine OpenEMR features (used by training and evaluation).
+
+History counts only visits that took place before the booking day (correction of A1, A3 Section 6.1).
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from noshow_risk.features.schema import FEATURE_ORDER
+
+DATA = Path(__file__).resolve().parents[2] / "data" / "noshow.csv"
+
+
+def load_raw(path: Path = DATA) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    df["ScheduledDay"] = pd.to_datetime(df["ScheduledDay"], utc=True)
+    df["AppointmentDay"] = pd.to_datetime(df["AppointmentDay"], utc=True)
+    df["visit_day"] = df["AppointmentDay"].dt.normalize().dt.tz_localize(None)
+    df["booking_day"] = df["ScheduledDay"].dt.normalize().dt.tz_localize(None)
+    df["lead_days"] = (df["visit_day"] - df["booking_day"]).dt.days
+    df = df[(df["lead_days"] >= 0) & (df["Age"] >= 0)].copy()
+    df["y"] = (df["No-show"] == "Yes").astype(int)
+    return df.sort_values(["visit_day", "ScheduledDay", "AppointmentID"]).reset_index(drop=True)
+
+
+def add_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Add the nine features. History = visits strictly before the booking day."""
+    df = df.copy()
+    visits = df[["PatientId", "visit_day", "y"]].sort_values(["PatientId", "visit_day"])
+    per_day = visits.groupby(["PatientId", "visit_day"])["y"].agg(["count", "sum"]).reset_index()
+    per_day["cum_n"] = per_day.groupby("PatientId")["count"].cumsum()
+    per_day["cum_y"] = per_day.groupby("PatientId")["sum"].cumsum()
+    # For each appointment: totals of visit days < booking_day
+    left = df[["PatientId", "booking_day"]].reset_index().rename(columns={"index": "row"})
+    left = left.sort_values("booking_day")
+    right = per_day.rename(columns={"visit_day": "key_day"}).sort_values("key_day")
+    right["key_day"] = right["key_day"] + pd.Timedelta(days=1)  # strictly before booking day
+    merged = pd.merge_asof(left, right[["PatientId", "key_day", "cum_n", "cum_y"]],
+                           left_on="booking_day", right_on="key_day", by="PatientId",
+                           direction="backward")
+    merged = merged.set_index("row").sort_index()
+    df["prior_appts"] = merged["cum_n"].fillna(0).astype(int).clip(upper=400)
+    df["prior_noshows"] = merged["cum_y"].fillna(0).astype(int).clip(upper=400)
+    df["prior_noshow_rate"] = np.where(df["prior_appts"] > 0,
+                                       df["prior_noshows"] / df["prior_appts"].clip(lower=1), -1.0)
+    df["same_day"] = (df["lead_days"] == 0).astype(int)
+    df["age"] = df["Age"].clip(upper=115).astype(int)
+    df["female"] = (df["Gender"] == "F").astype(int)
+    df["weekday"] = df["AppointmentDay"].dt.weekday.astype(int)
+    df["booking_hour"] = df["ScheduledDay"].dt.hour.astype(int)
+    df["lead_days"] = df["lead_days"].clip(upper=365).astype(int)
+    return df
+
+
+def load_features(path: Path = DATA) -> pd.DataFrame:
+    return add_features(load_raw(path))
+
+
+def split(df: pd.DataFrame):
+    """Fixed split by visit day, as in A3 Table 03-14."""
+    train = df[df["visit_day"] <= "2016-05-12"]
+    val = df[(df["visit_day"] >= "2016-05-13") & (df["visit_day"] <= "2016-05-19")]
+    test = df[df["visit_day"] >= "2016-05-20"]
+    return train, val, test
+
+
+def matrix(df: pd.DataFrame) -> np.ndarray:
+    return df[list(FEATURE_ORDER)].to_numpy(dtype=float)

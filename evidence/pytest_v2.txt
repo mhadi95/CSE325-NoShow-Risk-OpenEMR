@@ -1,0 +1,156 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\HP\AppData\Local\Programs\Python\Python313\python.exe
+metadata: {'Python': '3.13.17', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.12.0', 'platformdirs': '4.13.5', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\HP\Documents\Software Construction and Development\SCD_Assignments\A4_Code\noshow-risk
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.12.0, platformdirs-4.13.5, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 94 items
+
+tests/test_a_validation.py::test_tc01_complete_valid_form PASSED         [  1%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_category] PASSED [  2%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_title] PASSED [  3%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_pid] PASSED [  4%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_provider] PASSED [  5%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_facility] PASSED [  6%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_date] PASSED [  7%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_time] PASSED [  8%]
+tests/test_a_validation.py::test_tc02_required_field_missing[form_duration] PASSED [  9%]
+tests/test_a_validation.py::test_tc03_type_errors PASSED                 [ 10%]
+tests/test_a_validation.py::test_tc04_duration_boundaries[4-False] PASSED [ 11%]
+tests/test_a_validation.py::test_tc04_duration_boundaries[5-True] PASSED [ 12%]
+tests/test_a_validation.py::test_tc04_duration_boundaries[480-True] PASSED [ 13%]
+tests/test_a_validation.py::test_tc04_duration_boundaries[481-False] PASSED [ 14%]
+tests/test_a_validation.py::test_tc04_duration_boundaries[-5-False] PASSED [ 15%]
+tests/test_a_validation.py::test_tc04_date_boundaries[-1-False] PASSED   [ 17%]
+tests/test_a_validation.py::test_tc04_date_boundaries[0-True] PASSED     [ 18%]
+tests/test_a_validation.py::test_tc04_date_boundaries[365-True] PASSED   [ 19%]
+tests/test_a_validation.py::test_tc04_date_boundaries[366-False] PASSED  [ 20%]
+tests/test_a_validation.py::test_booking_running_past_midnight_is_rejected PASSED [ 21%]
+tests/test_a_validation.py::test_tc05_script_long_text_and_control_characters PASSED [ 22%]
+tests/test_b_rules.py::test_tc06_same_vector_ten_times_identical PASSED  [ 23%]
+tests/test_b_rules.py::test_tc07_rule_breaking_output_is_blocked[1.7] PASSED [ 24%]
+tests/test_b_rules.py::test_tc07_rule_breaking_output_is_blocked[-0.1] PASSED [ 25%]
+tests/test_b_rules.py::test_tc07_rule_breaking_output_is_blocked[nan] PASSED [ 26%]
+tests/test_b_rules.py::test_tc08_booking_without_ai PASSED               [ 27%]
+tests/test_b_rules.py::test_fr03_decision_table[result0-False-LOW-False] PASSED [ 28%]
+tests/test_b_rules.py::test_fr03_decision_table[result1-False-MEDIUM-False] PASSED [ 29%]
+tests/test_b_rules.py::test_fr03_decision_table[result2-False-HIGH-True] PASSED [ 30%]
+tests/test_b_rules.py::test_fr03_decision_table[result3-True-HIGH-False] PASSED [ 31%]
+tests/test_b_rules.py::test_fr03_decision_table[result4-False-MEDIUM-True] PASSED [ 32%]
+tests/test_b_rules.py::test_fr03_decision_table[result5-False-MEDIUM-False] PASSED [ 34%]
+tests/test_b_rules.py::test_fr03_decision_table[result6-False-MEDIUM-False] PASSED [ 35%]
+tests/test_b_rules.py::test_fr03_decision_table[result7-False-MEDIUM-True] PASSED [ 36%]
+tests/test_b_rules.py::test_fr03_decision_table[result8-False-LOW-False] PASSED [ 37%]
+tests/test_b_rules.py::test_fr03_decision_table[result9-False-HIGH-True] PASSED [ 38%]
+tests/test_b_rules.py::test_fr03_decision_table[result10-False-MEDIUM-False] PASSED [ 39%]
+tests/test_b_rules.py::test_fr03_decision_table[result11-False-HIGH-True] PASSED [ 40%]
+tests/test_b_rules.py::test_every_rule_raises_the_score_except_age_60 PASSED [ 41%]
+tests/test_c_adapter.py::test_tc09_http_adapter_returns_standard_result FAILED [ 42%]
+tests/test_c_adapter.py::test_tc10_swap_provider_by_configuration PASSED [ 43%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[not json] PASSED [ 44%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[{}] PASSED [ 45%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[{"score": "high"}] PASSED [ 46%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[[]] PASSED [ 47%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[{"score": null}] PASSED [ 48%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[{"score": 0.4, "low": 0.3}] PASSED [ 50%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[{"score": 0.4, "low": 0.3, "high": 0.5}] PASSED [ 51%]
+tests/test_c_adapter.py::test_tc11_bad_bodies_raise_predictor_error[] PASSED [ 52%]
+tests/test_c_adapter.py::test_tc11_bad_status_raises_predictor_error[302] PASSED [ 53%]
+tests/test_c_adapter.py::test_tc11_bad_status_raises_predictor_error[404] PASSED [ 54%]
+tests/test_c_adapter.py::test_tc11_bad_status_raises_predictor_error[422] PASSED [ 55%]
+tests/test_c_adapter.py::test_tc11_bad_status_raises_predictor_error[500] PASSED [ 56%]
+tests/test_c_adapter.py::test_tc11_bad_status_raises_predictor_error[503] PASSED [ 57%]
+tests/test_c_adapter.py::test_tc12_confident_medium_is_accepted PASSED   [ 58%]
+tests/test_c_adapter.py::test_tc13_uncertain_medium_goes_to_review PASSED [ 59%]
+tests/test_c_adapter.py::test_tc14_timeout_triggers_the_fallback PASSED  [ 60%]
+tests/test_c_adapter.py::test_tc14_slow_drip_is_stopped PASSED           [ 61%]
+tests/test_c_adapter.py::test_service_rejects_unknown_field PASSED       [ 62%]
+tests/test_d_integration.py::test_tc15_complete_operation FAILED         [ 63%]
+tests/test_d_integration.py::test_tc16_prediction_stored_with_metadata FAILED [ 64%]
+tests/test_d_integration.py::test_tc17_log_is_complete_and_safe PASSED   [ 65%]
+tests/test_d_integration.py::test_tc18_review_decisions_are_stored PASSED [ 67%]
+tests/test_d_integration.py::test_tc19_scoring_does_not_change_openemr_tables PASSED [ 68%]
+tests/test_e_failures.py::test_tc20_service_down_uses_fallback PASSED    [ 69%]
+tests/test_e_failures.py::test_tc21_slow_answer PASSED                   [ 70%]
+tests/test_e_failures.py::test_tc22_corrupt_data_is_refused[UPDATE patient_data SET DOB='not-a-date' WHERE pid=1] PASSED [ 71%]
+tests/test_e_failures.py::test_tc22_corrupt_data_is_refused[UPDATE patient_data SET DOB='1850-01-01' WHERE pid=1] PASSED [ 72%]
+tests/test_e_failures.py::test_tc22_corrupt_data_is_refused[UPDATE openemr_postcalendar_events SET pc_time='2027-02-01T09:00:00' WHERE pc_eid=(SELECT MAX(pc_eid) FROM openemr_postcalendar_events)] PASSED [ 73%]
+tests/test_e_failures.py::test_tc23_reversed_range_is_blocked PASSED     [ 74%]
+tests/test_e_failures.py::test_tc24_sensitive_data_is_blocked PASSED     [ 75%]
+tests/test_e_failures.py::test_tc25_wrong_token PASSED                   [ 76%]
+tests/test_f_ai.py::test_tc26_stable_output PASSED                       [ 77%]
+tests/test_f_ai.py::test_tc27_small_changes_rarely_change_the_band PASSED [ 78%]
+tests/test_f_ai.py::test_tc28_unusual_input_is_not_trusted[longest lead-change0] PASSED [ 79%]
+tests/test_f_ai.py::test_tc28_unusual_input_is_not_trusted[oldest patient-change1] PASSED [ 80%]
+tests/test_f_ai.py::test_tc28_unusual_input_is_not_trusted[many visits-change2] PASSED [ 81%]
+tests/test_f_ai.py::test_tc28_unusual_input_is_not_trusted[3 am booking-change3] PASSED [ 82%]
+tests/test_f_ai.py::test_tc29_confidence_exactly_080_is_accepted PASSED  [ 84%]
+tests/test_f_ai.py::test_tc30_small_facility_gets_empty_state PASSED     [ 85%]
+tests/test_g_h_i.py::test_tc31_200_requests_p95 PASSED                   [ 86%]
+tests/test_g_h_i.py::test_tc32_concurrent_bookings PASSED                [ 87%]
+tests/test_g_h_i.py::test_tc33_no_secrets_in_files PASSED                [ 88%]
+tests/test_g_h_i.py::test_tc34_only_managers_open_manager_pages PASSED   [ 89%]
+tests/test_g_h_i.py::test_tc35_labels PASSED                             [ 90%]
+tests/test_g_h_i.py::test_tc36_service_down_message PASSED               [ 91%]
+tests/test_g_h_i.py::test_tc37_review_actions PASSED                     [ 92%]
+tests/test_g_h_i.py::test_tc38_tc39_evaluation_is_complete_and_reproducible PASSED [ 93%]
+tests/test_j_v2.py::test_tc40_boundary_of_the_clip PASSED                [ 94%]
+tests/test_j_v2.py::test_tc41_invalid_input_never_reaches_the_model PASSED [ 95%]
+tests/test_j_v2.py::test_tc42_malformed_model_output_uses_fallback PASSED [ 96%]
+tests/test_j_v2.py::test_tc43_ai_timeout_uses_fallback_and_booking_is_saved PASSED [ 97%]
+tests/test_j_v2.py::test_tc44_unapproved_or_broken_model_uses_fallback PASSED [ 98%]
+tests/test_j_v2.py::test_tc45_e6_case_and_old_model_still_loads PASSED   [100%]
+
+================================== FAILURES ===================================
+_______________ test_tc09_http_adapter_returns_standard_result ________________
+
+service = 'http://127.0.0.1:52804'
+
+    def test_tc09_http_adapter_returns_standard_result(service):
+        res = HttpPredictor(service, TOKEN).predict(V)
+        assert isinstance(res, RiskResult)
+>       assert res.confidence is not None and res.model_version == "gb-1.0.0" and res.latency_ms > 0
+E       AssertionError: assert (0.5 is not None and 'gb-1.1.0' == 'gb-1.0.0'
+E        +  where 0.5 = RiskResult(score=0.5043441983065994, low=0.4094656760364226, high=0.6026127593665604, confidence=0.5, model_version='gb-1.1.0', source=<Source.AI: 'AI'>, latency_ms=40.82820005714893, factors=('2 earlier no-show(s)', 'booked 20 days ahead')).confidence
+E         
+E         - gb-1.0.0
+E         ?      ^
+E         + gb-1.1.0
+E         ?      ^)
+
+tests\test_c_adapter.py:51: AssertionError
+________________________ test_tc15_complete_operation _________________________
+
+clinic = <tests.conftest.Clinic object at 0x0000016DFFA72710>
+
+    def test_tc15_complete_operation(clinic):
+        eid = clinic.book()
+        state = clinic.listener.last
+        assert state["state"] == "SCORED" and state["record"]["source"] == "AI"
+        html = risk_panel(state)
+>       assert '<span class="label">AI</span>' in html and "gb-1.0.0" in html
+E       assert ('<span class="label">AI</span>' in '<div class="risk ai"><span class="label">AI</span> High risk (0.50, likely 0.41 to 0.60); confidence 0.50; model gb-1.1.0 <em>Needs review</em></div>' and 'gb-1.0.0' in '<div class="risk ai"><span class="label">AI</span> High risk (0.50, likely 0.41 to 0.60); confidence 0.50; model gb-1.1.0 <em>Needs review</em></div>')
+
+tests\test_d_integration.py:18: AssertionError
+__________________ test_tc16_prediction_stored_with_metadata __________________
+
+clinic = <tests.conftest.Clinic object at 0x0000016DFF853AD0>
+
+    def test_tc16_prediction_stored_with_metadata(clinic):
+        eid = clinic.book()
+        row = clinic.db.query("SELECT * FROM noshow_prediction")[0]
+>       assert row["pc_eid"] == eid and row["model_version"] == "gb-1.0.0"
+E       AssertionError: assert (3038 == 3038 and 'gb-1.1.0' == 'gb-1.0.0'
+E         
+E         - gb-1.0.0
+E         ?      ^
+E         + gb-1.1.0
+E         ?      ^)
+
+tests\test_d_integration.py:27: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_c_adapter.py::test_tc09_http_adapter_returns_standard_result
+FAILED tests/test_d_integration.py::test_tc15_complete_operation - assert ('<...
+FAILED tests/test_d_integration.py::test_tc16_prediction_stored_with_metadata
+=================== 3 failed, 91 passed in 86.30s (0:01:26) ===================
