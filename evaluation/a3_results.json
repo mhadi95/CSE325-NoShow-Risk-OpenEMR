@@ -1,0 +1,16 @@
+{
+  "rows": 46989,
+  "R2": {
+    "roc_auc": 0.7209,
+    "pr_auc": 0.3179,
+    "brier": 0.1416,
+    "found_at_20": 3207
+  },
+  "AI": {
+    "roc_auc": 0.7296,
+    "pr_auc": 0.3358,
+    "brier": 0.1418,
+    "found_at_20": 3338
+  },
+  "model_version": "gb-1.0.0"
+}

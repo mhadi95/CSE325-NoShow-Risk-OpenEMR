@@ -1,0 +1,16 @@
+{
+  "version": "rules-1.0.0",
+  "intercept": -3.218,
+  "points": {
+    "lead_1_7": 1.869,
+    "lead_8_30": 2.207,
+    "lead_31_plus": 2.249,
+    "any_prior_noshow": 0.574,
+    "two_plus_prior_noshows": 0.932,
+    "no_known_history": 0.141,
+    "age_under_18": 0.331,
+    "age_18_39": 0.307,
+    "age_60_plus": -0.296,
+    "saturday": 0.0
+  }
+}
